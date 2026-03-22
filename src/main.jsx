@@ -15,10 +15,23 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 const initializeGame = () => {
   if (!window.game) {
     window.game = new Phaser.Game(config);
+    
+    // Phaser appends canvas to document.body by default.
+    // Move it inside .game-container so overflow:hidden clips it properly.
+    const moveCanvas = () => {
+      const canvas = document.querySelector('canvas');
+      const container = document.querySelector('.game-container');
+      if (canvas && container && canvas.parentElement !== container) {
+        container.appendChild(canvas);
+      }
+    };
+    
+    // Try immediately and also after a short delay (Phaser may re-create canvas)
+    moveCanvas();
+    setTimeout(moveCanvas, 500);
   }
 };
 
-// Wait for DOM to be ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeGame);
 } else {

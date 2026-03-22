@@ -1,10 +1,12 @@
+import Phaser from 'phaser';
+import { initStorage } from '../utils/storage';
+
 export default class BootScene extends Phaser.Scene {
   constructor() {
     super({ key: 'BootScene' });
   }
 
   preload() {
-    // Create a simple loading bar
     const width = this.cameras.main.width;
     const height = this.cameras.main.height;
 
@@ -40,18 +42,13 @@ export default class BootScene extends Phaser.Scene {
       loadingText.destroy();
       percentText.destroy();
     });
-
-    // Simulate loading
-    for (let i = 0; i < 100; i++) {
-      this.load.spritesheet('loading', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', {
-        frameWidth: 32,
-        frameHeight: 32,
-      });
-    }
   }
 
   create() {
-    // Initialize localStorage keys if not exist
+    // 初始化存储（v1→v2 迁移 + 20 朝代解锁状态初始化）
+    initStorage();
+
+    // 初始化旧版关卡解锁（用于 LevelSelectScene 旧版兼容）
     if (!localStorage.getItem('historyQuiz_unlocked_levels')) {
       localStorage.setItem('historyQuiz_unlocked_levels', JSON.stringify([true, false, false, false, false]));
     }
@@ -59,7 +56,7 @@ export default class BootScene extends Phaser.Scene {
       localStorage.setItem('historyQuiz_scores', JSON.stringify({}));
     }
 
-    // Initialize leaderboards for each level
+    // 初始化旧版 leaderboards
     for (let i = 0; i < 5; i++) {
       if (!localStorage.getItem(`historyQuiz_leaderboard_level${i}`)) {
         localStorage.setItem(`historyQuiz_leaderboard_level${i}`, JSON.stringify([]));

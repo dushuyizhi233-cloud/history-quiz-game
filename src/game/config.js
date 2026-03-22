@@ -5,16 +5,17 @@ import LevelSelectScene from './scenes/LevelSelectScene';
 import QuizScene from './scenes/QuizScene';
 import ResultScene from './scenes/ResultScene';
 import LeaderboardScene from './scenes/LeaderboardScene';
+import WrongAnswerScene from './scenes/WrongAnswerScene';
+import DailyChallengeScene from './scenes/DailyChallengeScene';
+import DailyResultScene from './scenes/DailyResultScene';
 
 const config = {
   type: Phaser.AUTO,
   width: 1024,
   height: 768,
-  parent: 'game-container',
   backgroundColor: '#1a1a2e',
   scale: {
-    mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
+    mode: Phaser.Scale.NONE,
   },
   scene: [
     BootScene,
@@ -23,6 +24,9 @@ const config = {
     QuizScene,
     ResultScene,
     LeaderboardScene,
+    WrongAnswerScene,
+    DailyChallengeScene,
+    DailyResultScene,
   ],
 };
 
